@@ -12,7 +12,7 @@ Plugin CounterStrikeSharp pour des manches tactiques 3 CT contre 3 Terros sur In
 
 ## Menus de sélection
 
-Les choix ILY s'affichent au centre de l'écran avec leurs intitulés adaptés à l'équipe, à l'économie et à l'étape. SharpModMenu permet de déplacer la sélection avec les touches de déplacement (Z/S/Q/D sur clavier AZERTY, W/S/A/D sur clavier QWERTY), de valider avec E et de fermer avec R. Aucun bind client ni addon Workshop n'est nécessaire. Le déplacement du joueur est bloqué pendant l'ouverture du menu. Les touches numériques 1 à 4 exigent des binds client et ne sont donc pas utilisées ici.
+Les choix ILY s'affichent au centre de l'écran avec leurs intitulés adaptés à l'équipe, à l'économie et à l'étape. SharpModMenu permet de déplacer la sélection avec les touches de déplacement (Z/S/Q/D sur clavier AZERTY, W/S/A/D sur clavier QWERTY) et de valider avec E. Le menu de configuration peut être fermé avec R ; les menus de choix restent ouverts jusqu'au vote du joueur. Aucun bind client ni addon Workshop n'est nécessaire. Le déplacement du joueur est bloqué pendant l'ouverture du menu. Les touches numériques 1 à 4 exigent des binds client et ne sont donc pas utilisées ici.
 
 ## Déroulement et commandes
 
@@ -28,8 +28,9 @@ Les choix ILY s'affichent au centre de l'écran avec leurs intitulés adaptés �
 - `.ily_unpause` ou `!ily_unpause` : un joueur CT et un joueur Terro doivent chacun l'utiliser pour reprendre. Le réglage vocal initial est rétabli ; les choix déjà faits restent actifs.
 - `.ily_stop` ou `!ily_stop` : arrête immédiatement la session ILY, même avant la fin des 5, 10 ou 15 manches ; tous les joueurs peuvent l'utiliser.
 - `.ily_tactic` ou `!ily_tactic` : rouvre l'étape de choix courante. `.ily_role` ou `!ily_role` : rouvre le choix d'un rôle T ou le choix CT courant (zone personnelle en Full, Force et Lowbuy « zones » ; intention commune en Eco et Lowbuy « intention »).
+- `!tactic`, `!role` et `!scenario` : raccourcis respectifs de `!ily_tactic`, `!ily_role` et `!ily_info`. Les choix en cours d'un joueur sont libérés lorsqu'il quitte le serveur ou change d'équipe.
 
-Les menus sont privés à l'équipe et une égalité de vote provoque un revote. Chaque manche ILY a de nouvelles économies et de nouveaux choix. Après chaque manche, les équipes disposent de 30 secondes pour choisir et valider ; à l'expiration, les choix manquants sont attribués au hasard et la manche démarre. `.ily_pause` suspend cette limite jusqu'aux deux `.ily_unpause`. MatchZy, s'il est installé, est mis en veille avec `css_sleep` dès `.ily_start`, puis relancé avec `css_match` à la fin ou à l'arrêt de la session. Sans MatchZy, ILY remet le serveur en warmup. `.ready`, `!ready`, `.r` et `!r` restent réservées à MatchZy.
+Les menus sont privés à l'équipe et restent ouverts jusqu'au choix du joueur ; une égalité de vote provoque un revote. Chaque manche ILY a de nouvelles économies et de nouveaux choix. Après chaque manche, la warmup reste ouverte jusqu'au ready des deux équipes ou à `.ily_forcestart`. `.ily_pause` maintient la partie en pause jusqu'aux deux `.ily_unpause`. MatchZy, s'il est installé, est mis en veille avec `css_sleep` dès `.ily_start`, puis relancé avec `css_match` à la fin ou à l'arrêt de la session. Sans MatchZy, ILY remet le serveur en warmup. `.ready`, `!ready`, `.r` et `!r` restent réservées à MatchZy.
 
 Les budgets sont Pistol round (800 $ des deux côtés), Lowbuy (2 800 $ T / 2 950 $ CT), Force (3 700 $ T / 3 900 $ CT) et Full (5 500 $ des deux côtés). L'argent est remis au montant exact de l'économie choisie à chaque nouvelle manche et au spawn. Les positions de spawn restent celles du jeu.
 
